@@ -214,7 +214,7 @@ mod tests {
             ("tenant", "party-x"),
         ]);
 
-        let decision = approvers().decide(&facts, &Attempt::new(Action::Process, "Approval"));
+        let decision = approvers().decide(&facts, &Attempt::now(Action::Process, "Approval"));
 
         assert_eq!(decision, Some(Decision::Allowed));
     }
@@ -223,7 +223,7 @@ mod tests {
     fn a_missing_claim_is_denied_by_claim_naming_it() {
         let facts = token(&[("iss", "https://idp.example"), ("groups", "approvers")]);
 
-        let decision = approvers().decide(&facts, &Attempt::new(Action::Process, "Approval"));
+        let decision = approvers().decide(&facts, &Attempt::now(Action::Process, "Approval"));
 
         assert_eq!(
             decision,
@@ -241,7 +241,7 @@ mod tests {
         // a rule that names the wrong one.
         let facts = token(&[("iss", "https://other.example"), ("tenant", "party-x")]);
 
-        let decision = approvers().decide(&facts, &Attempt::new(Action::Process, "Approval"));
+        let decision = approvers().decide(&facts, &Attempt::now(Action::Process, "Approval"));
 
         assert_eq!(
             decision.map(|decision| decision.to_string()),
@@ -257,7 +257,7 @@ mod tests {
     fn a_point_the_policy_is_confined_away_from_is_left_to_the_next_policy() {
         let facts = token(&[]);
 
-        let decision = approvers().decide(&facts, &Attempt::new(Action::Receive, "party-x"));
+        let decision = approvers().decide(&facts, &Attempt::now(Action::Receive, "party-x"));
 
         assert_eq!(decision, None);
     }
@@ -268,7 +268,7 @@ mod tests {
 
         let decision = Claim::new()
             .requiring(Required::present("iss"))
-            .decide(&facts, &Attempt::new(Action::Process, "Approval"));
+            .decide(&facts, &Attempt::now(Action::Process, "Approval"));
 
         assert_eq!(decision, None);
         assert_eq!(Claim::new().layer(), Layer::Message);
