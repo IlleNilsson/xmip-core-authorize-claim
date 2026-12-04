@@ -3,7 +3,7 @@ name = "xmip-core-authorize-claim"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-authorize-claim"
+repository = "https://github.com/xmip-io/xmip-core-authorize-claim"
 description = "Claim authorization: a claim the message identity carries — from a JWT, an ID token, a SAML assertion — its presence and its value against a rule; a message-layer policy. A xmip-core-authorize technology."
 publish.workspace = true
 
