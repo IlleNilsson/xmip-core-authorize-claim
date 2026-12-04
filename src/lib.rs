@@ -170,11 +170,12 @@ impl Authorizer for Claim {
 mod tests {
     use super::*;
     use context::{Alignment, Verified};
-    use xcore::{Established, PartyId, mechanism};
+    use xcore::mechanism::stand_in;
+    use xcore::{Established, PartyId};
 
     fn tls() -> AuthenticatedIdentity {
         AuthenticatedIdentity::new(
-            mechanism::mutual_tls(),
+            stand_in::mutual_tls(),
             "CN=gateway.example",
             Established::Passed,
             Verified::Proven,
@@ -184,7 +185,7 @@ mod tests {
 
     fn token(claims: &[(&str, &str)]) -> IdentityFacts {
         let mut identity = AuthenticatedIdentity::new(
-            mechanism::jwt(),
+            stand_in::jwt(),
             "alice",
             Established::Passed,
             Verified::Proven,
